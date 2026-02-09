@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>职场超人 - 助力每个人成为职场中的超人</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; }
+        
+        /* Hero区 */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 56px; margin-bottom: 20px; font-weight: 800; }
+        .hero .tagline { font-size: 24px; margin-bottom: 40px; opacity: 0.95; }
+        .hero .subtitle { font-size: 18px; margin-bottom: 50px; opacity: 0.9; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .btn { display: inline-block; padding: 16px 40px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 18px; transition: all 0.3s; }
+        .btn-primary { background: #fff; color: #667eea; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; margin-left: 20px; }
+        .btn-secondary:hover { background: white; color: #667eea; }
+        
+        /* 痛点区 */
+        .pain-points { padding: 100px 20px; background: #f8f9fa; text-align: center; }
+        .section-title { font-size: 36px; margin-bottom: 60px; color: #1a1a1a; }
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .pain-card { background: white; padding: 40px 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .pain-card .icon { font-size: 48px; margin-bottom: 20px; }
+        .pain-card h3 { font-size: 20px; margin-bottom: 12px; color: #1a1a1a; }
+        .pain-card p { color: #666; font-size: 15px; }
+        
+        /* 解决方案 */
+        .solution { padding: 100px 20px; text-align: center; }
+        .solution-content { max-width: 1000px; margin: 0 auto; }
+        .solution-intro { font-size: 20px; color: #666; margin-bottom: 60px; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feature { text-align: left; }
+        .feature h4 { font-size: 20px; color: #667eea; margin-bottom: 12px; display: flex; align-items: center; }
+        .feature h4 span { margin-right: 12px; font-size: 24px; }
+        .feature p { color: #666; font-size: 15px; line-height: 1.8; }
+        
+        /* 产品服务 */
+        .products { padding: 100px 20px; background: #f8f9fa; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .product-card { background: white; border-radius: 20px; padding: 40px 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); position: relative; }
+        .product-card.popular { border: 2px solid #667eea; transform: scale(1.02); }
+        .popular-badge { position: absolute; top: -12px; right: 30px; background: #667eea; color: white; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .product-card h3 { font-size: 24px; margin-bottom: 10px; }
+        .product-card .price { font-size: 48px; font-weight: 800; color: #667eea; margin-bottom: 10px; }
+        .product-card .price span { font-size: 16px; color: #999; font-weight: 400; }
+        .product-card .desc { color: #666; margin-bottom: 30px; font-size: 15px; }
+        .product-card ul { list-style: none; text-align: left; }
+        .product-card li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; color: #555; font-size: 15px; }
+        .product-card li:before { content: "✓"; color: #667eea; margin-right: 10px; font-weight: bold; }
+        .product-btn { display: block; width: 100%; margin-top: 30px; padding: 14px; background: #667eea; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .product-btn:hover { background: #5568d3; transform: translateY(-2px); }
+        
+        /* 定制服务 */
+        .custom { padding: 100px 20px; text-align: center; }
+        .custom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 50px auto 0; }
+        .custom-card { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 35px 25px; border-radius: 16px; text-align: left; }
+        .custom-card h4 { font-size: 18px; margin-bottom: 10px; color: #1a1a1a; }
+        .custom-card .price-tag { font-size: 28px; font-weight: 700; color: #667eea; margin-bottom: 15px; }
+        .custom-card p { font-size: 14px; color: #666; margin-bottom: 15px; }
+        .custom-card .tag { display: inline-block; background: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; color: #667eea; }
+        
+        /* CTA区 */
+        .cta { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 100px 20px; text-align: center; }
+        .cta h2 { font-size: 40px; margin-bottom: 20px; }
+        .cta p { font-size: 18px; margin-bottom: 40px; opacity: 0.95; }
+        .cta .btn-white { background: white; color: #667eea; padding: 18px 50px; font-size: 20px; }
+        
+        /* Footer */
+        footer { background: #1a1a1a; color: #999; padding: 60px 20px 30px; text-align: center; }
+        footer .footer-links { margin-bottom: 30px; }
+        footer a { color: #ccc; text-decoration: none; margin: 0 20px; font-size: 14px; }
+        footer a:hover { color: white; }
+        footer p { font-size: 14px; }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .hero .tagline { font-size: 18px; }
+            .section-title { font-size: 28px; }
+            .btn-secondary { margin-left: 0; margin-top: 15px; }
+            .product-card.popular { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero区 -->
+<section class="hero">
+    <h1>职场超人</h1>
+    <p class="tagline">助力每个人成为职场中的超人</p>
+    <p class="subtitle">你的专属AI助手，24小时在线，帮你处理繁琐事务、提升工作效率、专注真正重要的事</p>
+    <a href="#products" class="btn btn-primary">立即开始</a>
+    <a href="#solution" class="btn btn-secondary">了解更多</a>
+</section>
+
+<!-- 痛点区 -->
+<section class="pain-points">
+    <h2 class="section-title">这些困扰，你遇到过吗？</h2>
+    <div class="pain-grid">
+        <div class="pain-card">
+            <div class="icon">😵</div>
+            <h3>信息过载</h3>
+            <p>每天被无数消息、邮件、待办淹没，分不清轻重缓急，经常遗漏重要事项</p>
+        </div>
+        <div class="pain-card">
+            <div class="icon">⏰</div>
+            <h3>时间不够用</h3>
+            <p>忙于重复性事务，没时间思考和创新，加班成常态却产出有限</p>
+        </div>
+        <div class="pain-card">
+            <div class="icon">📝</div>
+            <h3>文案写不完</h3>
+            <p>周报、邮件、汇报材料占据大量时间，写来写去都是套路内容</p>
+        </div>
+    </div>
+</section>
+
+<!-- 解决方案 -->
+<section class="solution" id="solution">
+    <h2 class="section-title">职场超人，你的AI工作搭档</h2>
+    <div class="solution-content">
+        <p class="solution-intro">基于OpenClaw平台打造的专属Agent服务，无需技术背景，开箱即用。让AI处理繁琐，你专注创造。</p>
+        <div class="features">
+            <div class="feature">
+                <h4><span>🧠</span>长期记忆</h4>
+                <p>记住你的工作习惯、偏好设置、重要信息。越用越懂你，告别每次重复说明。</p>
+            </div>
+            <div class="feature">
+                <h4><span>⚡</span>主动服务</h4>
+                <p>不只是被动回答，更能主动提醒、预判需求、提前准备，像真正的助理一样。</p>
+            </div>
+            <div class="feature">
+                <h4><span>🔒</span>隐私优先</h4>
+                <p>数据加密存储，本地处理选项，你的数据只属于你，绝不用作模型训练。</p>
+            </div>
+            <div class="feature">
+                <h4><span>🛠️</span>深度定制</h4>
+                <p>标准功能不够？我们为你开发专属Skill，满足个性化工作场景需求。</p>
+            </div>
+            <div class="feature">
+                <h4><span>📱</span>多端同步</h4>
+                <p>微信、飞书、网页、App无缝切换，随时随地与你的Agent保持连接。</p>
+            </div>
+            <div class="feature">
+                <h4><span>🚀</span>托管运维</h4>
+                <p>零部署成本，无需维护服务器，我们全程托管，你只管使用。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 产品服务 -->
+<section class="products" id="products">
+    <h2 class="section-title">选择适合你的方案</h2>
+    <div class="products-grid">
+        <div class="product-card">
+            <h3>基础版</h3>
+            <div class="price">¥19<span>/月</span></div>
+            <p class="desc">轻量用户首选，体验AI助手魅力</p>
+            <ul>
+                <li>智能对话问答</li>
+                <li>日程提醒管理</li>
+                <li>基础备忘记录</li>
+                <li>每日100条对话</li>
+                <li>7天记忆保留</li>
+                <li>微信/飞书接入</li>
+            </ul>
+            <button class="product-btn">选择基础版</button>
+        </div>
+        <div class="product-card popular">
+            <div class="popular-badge">最受欢迎</div>
+            <h3>进阶版</h3>
+            <div class="price">¥49<span>/月</span></div>
+            <p class="desc">职场人士主力选择，效率提升利器</p>
+            <ul>
+                <li>包含基础版全部功能</li>
+                <li>永久记忆系统</li>
+                <li>每日智能早报</li>
+                <li>长文摘要/邮件起草</li>
+                <li>个人知识库</li>
+                <li>1个免费Skill定制</li>
+                <li>每日500条对话</li>
+            </ul>
+            <button class="product-btn">选择进阶版</button>
+        </div>
+        <div class="product-card">
+            <h3>专业版</h3>
+            <div class="price">¥99<span>/月</span></div>
+            <p class="desc">专业人士之选，完整功能解锁</p>
+            <ul>
+                <li>包含进阶版全部功能</li>
+                <li>API接口开放</li>
+                <li>3个免费Skill定制</li>
+                <li>私有化部署选项</li>
+                <li>端到端加密</li>
+                <li>7×24专属支持</li>
+                <li>无限对话次数</li>
+            </ul>
+            <button class="product-btn">选择专业版</button>
+        </div>
+    </div>
+</section>
+
+<!-- 定制服务 -->
+<section class="custom">
+    <h2 class="section-title">需要深度定制？</h2>
+    <p class="solution-intro">标准功能无法满足？我们为你开发专属Agent解决方案</p>
+    <div class="custom-grid">
+        <div class="custom-card">
+            <h4>个人Skill开发</h4>
+            <div class="price-tag">¥500起</div>
+            <p>专属功能模块，如投资追踪、健身计划、读书笔记等</p>
+            <span class="tag">1-7天交付</span>
+        </div>
+        <div class="custom-card">
+            <h4>垂直场景Agent</h4>
+            <div class="price-tag">¥3000起</div>
+            <p>针对特定职业的完整解决方案，如销售助手、律师助理等</p>
+            <span class="tag">1-3周交付</span>
+        </div>
+        <div class="custom-card">
+            <h4>工作流自动化</h4>
+            <div class="price-tag">¥2000起</div>
+            <p>连接你的现有工具，实现自动化工作流</p>
+            <span class="tag">3天-2周交付</span>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>准备好成为职场超人了吗？</h2>
+    <p>首月仅需 ¥1 体验进阶版全部功能，无需信用卡</p>
+    <a href="#" class="btn btn-white">立即开始体验</a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-links">
+        <a href="#">关于我们</a>
+        <a href="#">隐私政策</a>
+        <a href="#">服务条款</a>
+        <a href="#">联系我们</a>
+    </div>
+    <p>© 2025 职场超人. All rights reserved. | 助力每个人成为职场中的超人</p>
+</footer>
+
+</body>
+</html>
